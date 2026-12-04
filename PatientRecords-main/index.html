@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MediSky – Patient Records</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="side"><div class="brand"><span class="logo">+</span>MediSky</div>
+  <nav><a href="#top">Overview</a><a href="#form">Add patient</a><a href="#records">Patients</a></nav>
+  <p class="note">Records are saved in this browser only.</p></aside>
+<main>
+  <h1 id="top">Patient overview</h1><p class="sub">See every patient at a glance and keep their details up to date.</p>
+  <div class="stats">
+      <div class="stat"><b id="sTotal">0</b><span>Total patients</span></div>
+      <div class="stat"><b id="sAdm">0</b><span>Currently admitted</span></div>
+      <div class="stat"><b id="sOut">0</b><span>Outpatients</span></div>
+      <div class="stat"><b id="sDept">0</b><span>Departments in use</span></div>
+    </div>
+  <section id="form"><h2 id="formTitle">Register a patient</h2><form id="pf" novalidate>
+      <label>Patient ID<input id="pid" required placeholder="e.g. P-1001"></label>
+      <label>Full name<input id="name" required placeholder="Patient’s full name"></label>
+      <label>Age<input id="age" type="number" min="0" max="120" required></label>
+      <label>Gender<select id="gender"><option>Female</option><option>Male</option><option>Other</option></select></label>
+      <label>Phone<input id="phone" type="tel" placeholder="10-digit number"></label>
+      <label>Department<select id="dept"><option>General Medicine</option><option>Cardiology</option><option>Orthopedics</option><option>Pediatrics</option><option>Neurology</option><option>Gynecology</option><option>Other</option></select></label>
+      <label>Status<select id="status"><option>Outpatient</option><option>Admitted</option><option>Discharged</option></select></label>
+      <label>Visit date<input id="date" type="date"></label>
+      <label class="full">Diagnosis and notes<textarea id="dx" rows="3" placeholder="Condition, treatment, allergies…"></textarea></label>
+      <div class="full"><div class="actions"><button type="submit" class="primary" id="saveBtn">Save patient</button><button type="button" id="cancelBtn" hidden>Cancel edit</button></div><p class="err" id="err" role="alert"></p></div>
+    </form></section>
+  <section id="records"><h2>Patients <span id="count" class="sub"></span></h2><div class="tools"><input id="q" type="search" placeholder="Search name, ID, phone or diagnosis" aria-label="Search patients"><select id="fs" aria-label="Filter by status"><option value="">All statuses</option><option>Admitted</option><option>Outpatient</option><option>Discharged</option></select></div><div id="rows" class="grid"></div></section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
